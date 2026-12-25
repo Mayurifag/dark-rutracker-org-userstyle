@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name        Dark rutracker.org userstyle
 @namespace   Mayurifag
-@version     1.0.1
+@version     1.0.2
 @description Минималистичная тёмная тема для RuTracker.
 @license     MIT
 @author      Mayurifag
@@ -208,10 +208,6 @@
         background-image: none;
       }
 
-      #logo-td {
-        display: none;
-      }
-
       .topic_icon {
         filter: grayscale(1) brightness(0.75);
       }
@@ -255,6 +251,14 @@
       .message td {
         background-color: var(--rt-surface);
         border-color: var(--rt-line);
+      }
+
+      #logo {
+        display: none;
+      }
+
+      #logo + .topmenu {
+        margin-top: 0;
       }
 
       :is(.row1, .row4, .prow1, .p-body tr, .cmp-tbl td),
