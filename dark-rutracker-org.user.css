@@ -1,0 +1,532 @@
+/* ==UserStyle==
+@name        Dark rutracker.org userstyle
+@namespace   Mayurifag
+@version     1.0.1
+@description Минималистичная тёмная тема для RuTracker.
+@license     MIT
+@author      Mayurifag
+==/UserStyle== */
+
+@-moz-document domain("rutracker.org"), domain("rutracker.net") {
+  @media screen {
+    :root:has(#page_container):not(.print-mode) {
+      --rt-page: #121212;
+      --rt-surface: #1b1b1b;
+      --rt-alt: #202020;
+      --rt-bar: #282828;
+      --rt-hover: #303030;
+      --rt-selected: #393939;
+      --rt-line: #343434;
+      --rt-control: #717171;
+      --rt-text: #e2e2e2;
+      --rt-muted: #aaa;
+      --rt-link: #c1cbd2;
+      --rt-strong: #fff;
+      --rt-positive: #afc5b2;
+      --rt-negative: #d3aeae;
+      --rt-error: #342929;
+
+      color-scheme: dark;
+      background: var(--rt-page);
+      color: var(--rt-text);
+      accent-color: var(--rt-link);
+
+      ::selection {
+        background: var(--rt-link);
+        color: var(--rt-page);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--rt-strong);
+        outline-offset: 2px;
+      }
+
+      body,
+      #body_container,
+      #page_container {
+        background: var(--rt-page);
+        color: var(--rt-text);
+      }
+
+      :is(
+        .maintitle,
+        .pagetitle,
+        .gen,
+        .med,
+        .small,
+        .gensmall,
+        .txtb,
+        .catTitle,
+        .topicSep,
+        .topicPoll,
+        .forum_desc,
+        .forum-desc-in-title,
+        .torSize,
+        .poster_info em,
+        legend,
+        abbr
+      ) {
+        color: var(--rt-text);
+      }
+
+      #timezone,
+      #online_time,
+      :is(
+        .posted_since,
+        .last_edited,
+        .poster_info p,
+        .topicAuthor,
+        .attachment-disclaimer,
+        .how-to-select-hint,
+        .ftree i,
+        .opened,
+        .dlCancel,
+        cite
+      ),
+      ul.inlined > li + li::before {
+        color: var(--rt-muted);
+      }
+
+      a:any-link,
+      .dlWill,
+      .tor-dup,
+      .tor-checking,
+      .without-confirm,
+      .ext-group-2,
+      .f-bysize i,
+      li.file > div s {
+        color: var(--rt-link);
+      }
+
+      .cat_title a,
+      .site-nav a,
+      .site-nav a[style],
+      #sidebar1 [style*="color"] {
+        color: var(--rt-text) !important;
+      }
+
+      a:is(.topictitle, .torTopic, .tLink, .tr-dl, .f-dl, .dl-link):visited,
+      .post_body a.postLink:visited {
+        color: var(--rt-muted);
+      }
+
+      .visited-dont-change-color a:is(.topictitle, .torTopic, .tLink):visited {
+        color: var(--rt-link);
+      }
+
+      #logged-in-username,
+      #latest_news a,
+      :is(#sidebar1, #idx-sidebar2, #latest_news) h3,
+      #sidebar1 h3 a {
+        color: var(--rt-text) !important;
+      }
+
+      :is(
+        .a-like,
+        .a-like-items > li,
+        .nick,
+        .nick a,
+        .nick-author,
+        .nick-author a,
+        .nick-mod,
+        .nick-mod a,
+        .nick-admin,
+        .nick-admin a,
+        .colorAdmin,
+        .colorMod,
+        .colorGroup,
+        .colorCPH,
+        .forumlink a[href*="viewforum.php?f=1649"],
+        .p-ext-link [style*="color"],
+        .subforums [style*="color"],
+        .dot-sf,
+        .ref-1,
+        .ref-2,
+        .ref-topic-guest,
+        .text-promo-tracker,
+        .internal-promo-text-link-1,
+        .internal-promo-text-guest
+      ) {
+        color: var(--rt-link) !important;
+      }
+
+      :is(.dlComplete, .seed, .seedmed, .seedsmall, .tor-approved, .msg-ok) {
+        color: var(--rt-positive) !important;
+      }
+
+      .cmp-tbl td.other-f,
+      :is(
+        .dlDown,
+        .ext-group-1,
+        .leech,
+        .leechmed,
+        .leechsmall,
+        .tor-closed,
+        .tor-no-desc,
+        .tor-need-edit,
+        .tor-not-approved,
+        .adm,
+        .adm-items > li,
+        .msg-err,
+        .msg-err a,
+        .warnColor2,
+        .reg-validation-msg
+      ) {
+        color: var(--rt-negative) !important;
+      }
+
+      :is(
+        .nav em,
+        .ann,
+        .topicAnnounce,
+        .topicSticky,
+        .tor-doubtful,
+        .tor-consumed,
+        .hl_only_new,
+        .warnColor1,
+        .top-alert a,
+        .new-pm-link,
+        li.dir > div s
+      ) {
+        color: var(--rt-text) !important;
+      }
+
+      .site-nav,
+      .cat_title,
+      .spaceRow,
+      .menu-sub table :is(th, td.cat),
+      :is(.forumline, .bodyline, .attach, .cmp-tbl) th,
+      .thHead {
+        background-color: var(--rt-bar);
+        border-color: var(--rt-line);
+        color: var(--rt-text);
+      }
+
+      .thHead,
+      .news_title,
+      :is(#sidebar1, #idx-sidebar2) h3 {
+        background-image: none;
+      }
+
+      #logo-td {
+        display: none;
+      }
+
+      .topic_icon {
+        filter: grayscale(1) brightness(0.75);
+      }
+
+      .tr_main_cats ul {
+        list-style-image: none;
+      }
+
+      .tr_main_cats li::marker {
+        content: "›  ";
+        color: var(--rt-link);
+      }
+
+      .cat_title a::before,
+      .cat_title a::after {
+        color: var(--rt-link);
+      }
+
+      .news_date {
+        background: var(--rt-alt);
+        border-color: var(--rt-line);
+        color: var(--rt-text);
+      }
+
+      .topmenu,
+      .sb2-block,
+      .bodyline,
+      .infobox article,
+      .gen-help-msg,
+      .modal,
+      .menu-a,
+      .menu-sub table,
+      .dropdown-pane,
+      .is-dropdown-submenu,
+      #fs-nav-list,
+      #tor-filelist,
+      #cmp-results,
+      #traf-stats-tbl,
+      .tcl,
+      table.info_msg .msg,
+      .message td {
+        background-color: var(--rt-surface);
+        border-color: var(--rt-line);
+      }
+
+      :is(.row1, .row4, .prow1, .p-body tr, .cmp-tbl td),
+      :is(.row1, .row4) td {
+        background-color: var(--rt-surface);
+      }
+
+      #tor-fl-wrap,
+      :is(
+        .row2,
+        .row5,
+        .prow2,
+        .sb2-bg2,
+        .tcl b,
+        .iconDL,
+        .menu-a a,
+        .menu-sub td,
+        .f-bysize div:nth-of-type(even),
+        .cmp-tbl tr:nth-of-type(even) td
+      ),
+      :is(.row2, .row5) td {
+        background-color: var(--rt-alt);
+        border-color: var(--rt-line);
+      }
+
+      :is(
+        .row3,
+        .row6,
+        .row7,
+        .prow3,
+        .cat,
+        .catHead,
+        .catBottom,
+        .catTitle,
+        table.info_msg,
+        .tablesorter-filter-row,
+        .tablesorter-filter-row td
+      ),
+      :is(.row3, .row6, .row7) td {
+        background-color: var(--rt-bar);
+        border-color: var(--rt-line);
+      }
+
+      table.forumline {
+        background: var(--rt-line);
+      }
+
+      :is(
+        .forumline,
+        .forums,
+        .bordered,
+        .topic,
+        .attach,
+        .cmp-tbl,
+        .post_head,
+        .post_btn_2,
+        .post-box,
+        .border,
+        .f-map-wrap,
+        .idx-row,
+        hr,
+        fieldset,
+        #poll,
+        #search-menu
+      ),
+      :is(.forumline, .forums, .bordered, .topic, .attach) :is(td, th) {
+        border-color: var(--rt-line);
+      }
+
+      #nav-panel {
+        background-color: var(--rt-control) !important;
+        border-color: var(--rt-line);
+      }
+
+      #nav-opt-menu {
+        background-color: var(--rt-bar);
+        border-color: var(--rt-line);
+      }
+
+      :is(.cat_title a, .forums tr, .p-body tr, tr.hl-tr):hover,
+      :is(.forums tr, tr.hl-tr):hover > td,
+      .tor-status-td:hover,
+      :is(
+        .menu-a a,
+        .menu-sub label,
+        .menu-split,
+        .editable-container,
+        .nav-btn,
+        #nav-opt-menu li
+      ):hover,
+      .treeview a.selected,
+      #fs-nav-ul span.f:hover {
+        background-color: var(--rt-hover) !important;
+      }
+
+      #traf-stats-tbl td {
+        color: var(--rt-positive);
+      }
+
+      #traf-stats-tbl td:first-child {
+        color: var(--rt-text);
+      }
+
+      :is(
+        .highlight,
+        mark,
+        .hl-selected-post,
+        .hl-selected-row,
+        .hl-selected-row td,
+        .hl-sel-row-3,
+        .hl-sel-row-3 td,
+        .hl-scrolled-to-wrap,
+        .new-pm,
+        .top-alert,
+        .warningBox1,
+        .warningBox2
+      ) {
+        background-color: var(--rt-selected) !important;
+        color: var(--rt-strong) !important;
+        border-color: var(--rt-control) !important;
+      }
+
+      :is(
+        table.error,
+        table.error .msg,
+        .bb-alert-err,
+        .poster-banned-badge,
+        .hl-sel-row-2,
+        .hl-sel-row-2 td,
+        .hl-err-text,
+        .hl-err-block,
+        .hl-err-input,
+        .hl-non-1251
+      ) {
+        background-color: var(--rt-error) !important;
+        color: var(--rt-negative) !important;
+        border-color: var(--rt-negative) !important;
+      }
+
+      :is(
+        input,
+        select,
+        option,
+        optgroup,
+        textarea,
+        button,
+        .select-action,
+        .has_sf
+      ) {
+        background-color: var(--rt-page);
+        border-color: var(--rt-control);
+        color: var(--rt-text);
+      }
+
+      :is(
+        button,
+        input[type="button"],
+        input[type="submit"],
+        input[type="reset"],
+        optgroup
+      ) {
+        background: var(--rt-bar);
+      }
+
+      :is(
+          button,
+          input[type="button"],
+          input[type="submit"],
+          input[type="reset"]
+        ):enabled:hover,
+      option:hover,
+      .hl-selected-option .selected {
+        background: var(--rt-hover);
+        border-color: var(--rt-link);
+        color: var(--rt-link);
+      }
+
+      :is(input, select, textarea, button):disabled,
+      ::placeholder {
+        color: var(--rt-muted);
+      }
+
+      input.error {
+        color: var(--rt-negative);
+      }
+
+      .t-note .note-html,
+      .t-note .note-text,
+      :is(
+        .sp-wrap,
+        .sp-body,
+        .q,
+        .c-body,
+        pre,
+        .pre,
+        code,
+        kbd,
+        blockquote,
+        .p-quick-preview-box
+      ) {
+        background-color: var(--rt-page);
+        border-color: var(--rt-line);
+        color: var(--rt-text);
+      }
+
+      .sp-wrap,
+      .sp-head {
+        background-color: var(--rt-bar);
+        border-color: var(--rt-line);
+      }
+
+      .sp-head:is(.folded, .folded2, .unfolded, .unfolded2) {
+        background-image: none;
+        padding-left: 0;
+      }
+
+      .sp-head:is(.folded, .folded2, .unfolded, .unfolded2)::before {
+        content: "+";
+        display: inline-block;
+        width: 14px;
+        color: var(--rt-link);
+      }
+
+      .sp-head:is(.unfolded, .unfolded2)::before {
+        content: "−";
+      }
+
+      .sp-head span,
+      .sp-fold,
+      .q-head,
+      .q-head span,
+      .c-head,
+      .attach_comment,
+      blockquote p {
+        color: var(--rt-muted);
+      }
+
+      .post_body .post-box {
+        background-color: var(--rt-alt) !important;
+        border-color: var(--rt-line) !important;
+      }
+
+      .post_body .p-color,
+      .sp-head span[style*="color"] {
+        color: inherit !important;
+      }
+
+      .signature,
+      .signature * {
+        color: var(--rt-muted) !important;
+        border-color: var(--rt-line) !important;
+      }
+
+      #latest_news a:is(:hover, :focus-visible),
+      #sidebar1 h3 a:is(:hover, :focus-visible),
+      #fs-nav-ul span.f:hover,
+      :is(
+        a,
+        .a-like,
+        .a-like-items > li,
+        .sp-head,
+        .sp-head span,
+        .menu-sub label,
+        .adm-items > li,
+        .signature a span,
+        .q-head a span
+      ):is(:hover, :focus-visible, :active),
+      :is(.tablesorter-headerAsc, .tablesorter-headerDesc)
+        .tablesorter-header-inner {
+        color: var(--rt-strong) !important;
+        border-color: var(--rt-control);
+      }
+    }
+  }
+}
